@@ -1,0 +1,9 @@
+FROM node
+RUN addgroup --system ticketadmin
+RUN adduser --system --ingroup ticketadmin --no-create-home ticketadmin
+WORKDIR /app
+COPY . .
+RUN npm install
+EXPOSE 3000
+#USER ticketadmin
+CMD ["npm", "run", "dev"]
